@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forja de Itens</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<img rel="imagem" src="https://th.bing.com/th/id/R.3ece8858d5b2b7c74e1bb3376463c1d1?rik=IHuGM40m2%2fxG8Q&riu=http%3a%2f%2farkandiaseason2.weebly.com%2fuploads%2f5%2f2%2f5%2f3%2f52531525%2f164633456.png%3f385&ehk=ikvNFL29mGWznf8k7lJgL9OphUJlrbwhL%2fa1qDq2VuI%3d&risl=&pid=ImgRaw&r=0"
+    display: flex; align-items: center; gap: 80px;>
+
+<body style="background-color: #090246; color: #fff; font-family: Arial, Helvetica, sans-serif; padding: 50px;">
+
+    <h1>Forja Mágica</h1>
+
+
+    </div>
+
+    <select id="encantamento" style="font-family: 'Lucida Sans', Geneva, Verdana, sans-serif; color: #fff; padding: 4px; cursor: pointer; background-color: rgba(7, 63, 148, 0.712); ">
+        <option value="Fogo">Fogo</option>
+        <option value="Gelo">Gelo</option>
+        <option value="Raio">Raio</option>
+    </select>
+    <button onclick="forjarArma() " style="font-family: 'Lucida Sans', Geneva, Verdana, sans-serif; color: #fff; padding: 10px; cursor: pointer; background-color: rgba(7, 63, 148, 0.712); ">
+        Melhorar Espada
+    </button>
+
+
+    <div id="resultado" style="margin-top: 80px; font-size: 20px; "></div>
+
+    <script>
+        const materiaisBasicos = ["Ferro, Madeira, Couro"];
+        const materiaisMagicos = ["Pó de fada", "Cristal de Fogo"];
+        const estoqueCompleto = [...materiaisBasicos, ...materiaisMagicos];
+
+
+        let espadaBase = {
+            nome: "Espada de Ferro ",
+            dano: 15,
+            durabilidade: 100
+        };
+
+        function somarDano(base, extra) {
+            return base + extra;
+        }
+
+        function forjarArma() {
+            let catalogoDeBuffs = {
+                Fogo: {
+                    imagem: "https://png.pngtree.com/png-clipart/20231012/original/pngtree-fire-icon-vector-art-png-image_13295223.png",
+                    elemento: "Fogo",
+                    danoExtra: 10,
+                    nomeAdicional: "Flamejante",
+                },
+
+                Gelo: {
+                    imagem: "",
+                    elemento: "Gelo",
+                    danoExtra: 8,
+                    nomeAdicional: "Glacial",
+                },
+                Raio: {
+                    imagem: "",
+                    elemento: "Raio",
+                    danoExtra: 15,
+                    nomeAdicional: "Trovejante",  
+                }
+            };
+        let tipoEscolhido = document.getElementById("encantamento").value;
+        let buff = catalogoDeBuffs[tipoEscolhido];
+
+        };
+
+        let espadaEvoluida = {
+        nome: `${espadaBase.nome} ${buff.nomeAdicional}`,
+        danoTotal: somarDano(espadaBase.dano, buff.danoExtra),
+        elemento: buff.elemento,
+        imagem: buff.imagem,
+        durabilidade: espadaBase.durabilidade
+        };
+
+        
+
+        exibirResultado(espadaEvoluida);
+    
+
+        function exibirResultado(arma) {
+            const {
+                imagem,
+                nome,
+                danoTotal,
+                elemento,
+                durabilidade
+            } = arma;
+
+            let div = document.getElementById('resultado');
+
+            div.innerHTML = `
+                <img src="espada.png" height="180px" width="300px" style="filter: drop-shadow(0 0 10px red); ">
+                
+                <h3>Item: ${nome}</h3>
+                <p>Dano Máximo: ${danoTotal}</p>
+                <p>Elemento Especial: <img src= ${imagem} style= "width="10px height= 40px";</p>
+                <p>Durabilidade: ${durabilidade}</p>
+            `;
+        }
+
+            var buffSelecionado = {
+                catalogoDeBuffs: [tipoEscolhido]
+            }
+
+    </script>
+
+</body>
+
+</html>
